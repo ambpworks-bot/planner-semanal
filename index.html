@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mi Planner Semanal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+    }
+    .week {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+    }
+    .day {
+      background: white;
+      padding: 10px;
+      border-radius: 8px;
+    }
+    textarea {
+      width: 100%;
+      height: 100px;
+      resize: none;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🗓️ Mi Planner Semanal</h1>
+
+<div class="week">
+  <div class="day"><h3>Lunes</h3><textarea id="lunes"></textarea></div>
+  <div class="day"><h3>Martes</h3><textarea id="martes"></textarea></div>
+  <div class="day"><h3>Miércoles</h3><textarea id="miercoles"></textarea></div>
+  <div class="day"><h3>Jueves</h3><textarea id="jueves"></textarea></div>
+  <div class="day"><h3>Viernes</h3><textarea id="viernes"></textarea></div>
+  <div class="day"><h3>Sábado</h3><textarea id="sabado"></textarea></div>
+  <div class="day"><h3>Domingo</h3><textarea id="domingo"></textarea></div>
+</div>
+
+<script>
+  const days = [
+    "lunes", "martes", "miercoles",
+    "jueves", "viernes", "sabado", "domingo"
+  ];
+
+  days.forEach(day => {
+    const textarea = document.getElementById(day);
+
+    // Cargar lo guardado
+    textarea.value = localStorage.getItem(day) || "";
+
+    // Guardar al escribir
+    textarea.addEventListener("input", () => {
+      localStorage.setItem(day, textarea.value);
+    });
+  });
+</script>
+
+</body>
+</html>
